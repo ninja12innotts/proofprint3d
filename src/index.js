@@ -14,8 +14,9 @@ async function retrieve(env) {
     const map=new Map((detail.items||[]).map(x=>[x.id,x]));
     function seconds(iso){const m=/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso||'');return m?Number(m[1]||0)*3600+Number(m[2]||0)*60+Number(m[3]||0):Infinity;}
     function cat(text){text=text.toLowerCase();return /h2c|h3c|bambu|printer/.test(text)?'Printers':/reveal|showcase|finished|model/.test(text)?'Showcases':'Timelapses';}
-    const videos=items.filter(x=>{const d=map.get(x.contentDetails.videoId);return d&&d.status?.embeddable!==false&&seconds(d.contentDetails?.duration)<=180}).map(x=>{const a=x.snippet||{};return{id:x.contentDetails.videoId,title:a.title||'Untitled',thumb:a.thumbnails?.high?.url||a.thumbnails?.medium?.url||'',cat:cat((a.title||'')+' '+(a.description||''))}});
-    return Response.json({videos},{headers:{'Cache-Control':'public, max-age=900, s-maxage=3600'}});
+    const videos=items.filter(x=>{const d=map.get(x.contentDetails.videoId);return d&&d.status?.embeddable!==false&&seconds(d.contentDetails?.duration)<=180}).map(x=>{const a=x.snippet||{};return{id:x.contentDetails.videoId,title:a.title||'Untitled',thumb:a.thumbnails?.high?.url||a.thumbnails?.medium?.url||'',cat:cat((a.title||'')+' '+(a.description||'')),publishedAt:a.publishedAt||''}});
+    const filtered=env.VIDEO_INCLUDE_KEYWORDS ? videos.filter(v=>env.VIDEO_INCLUDE_KEYWORDS.toLowerCase().split(',').map(x=>x.trim()).filter(Boolean).some(k=>v.title.toLowerCase().includes(k))) : videos;
+    return Response.json({videos:filtered},{headers:{'Cache-Control':'public, max-age=900, s-maxage=3600'}});
   }catch(e){return Response.json({error:e.message},{status:502,headers:{'Cache-Control':'no-store'}})}
 }
 
