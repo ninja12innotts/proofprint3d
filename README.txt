@@ -1,20 +1,13 @@
-PROOF PRINT 3D UK - WORKERS DEPLOYMENT
+SEO RELEASE - PROOF PRINT 3D UK
 
-Extract this ZIP and upload these files to the root of your GitHub repository:
-public/index.html
-src/index.js
-wrangler.jsonc
+Extract and commit public/ and src/ and wrangler.jsonc to existing GitHub repo. Keep existing Worker, production custom domain and YOUTUBE_API_KEY secret. Deploy command: npx wrangler deploy.
 
-Remove the old functions/ folder (it belongs to Cloudflare Pages).
-Cloudflare Worker proofprint3d > Settings > Builds:
-Build command: blank
-Deploy command: npx wrangler deploy
-Root directory: repository root
+Includes homepage SEO title, description, canonical, Open Graph, WebSite structured data, visible topic description, YouTube subscribe CTA, robots.txt and sitemap.xml.
 
-Add YOUTUBE_API_KEY as a Worker SECRET in Settings > Variables and Secrets. Rotate the key previously shared in chat and restrict the replacement to YouTube Data API v3. Do not commit API keys.
+After deployment: https://proofprint3d.co.uk/robots.txt and https://proofprint3d.co.uk/sitemap.xml should work.
 
-After deployment, test:
-https://proofprint3d.craig-groombridge.workers.dev/
-https://proofprint3d.craig-groombridge.workers.dev/api/shorts
+Google Search Console: Add Domain property proofprint3d.co.uk. Copy Google verification TXT record to Cloudflare DNS (do not alter Worker records). Verify then submit sitemap.xml.
 
-The YouTube API cannot definitively identify Shorts; this displays videos up to 180 seconds from the latest 50 uploads.
+Cloudflare dashboard > Web Analytics > Add a site > proofprint3d.co.uk > automatic setup.
+
+This initial SEO release lists the homepage only in the sitemap. Individual video watch pages and video schema are not included. Those need a separate SEO upgrade because the current gallery is dynamically generated. Google indexing is not guaranteed.
