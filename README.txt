@@ -1,13 +1,20 @@
-Cloudflare Pages Git deployment
+PROOF PRINT 3D UK - WORKERS DEPLOYMENT
 
-Repository structure:
+Extract this ZIP and upload these files to the root of your GitHub repository:
 public/index.html
-functions/api/shorts.js
+src/index.js
+wrangler.jsonc
 
-Build command: leave empty
-Build output directory: public
-Root directory: leave blank (repository root)
+Remove the old functions/ folder (it belongs to Cloudflare Pages).
+Cloudflare Worker proofprint3d > Settings > Builds:
+Build command: blank
+Deploy command: npx wrangler deploy
+Root directory: repository root
 
-Add YOUTUBE_API_KEY as a secret in Cloudflare Pages Settings, then redeploy.
+Add YOUTUBE_API_KEY as a Worker SECRET in Settings > Variables and Secrets. Rotate the key previously shared in chat and restrict the replacement to YouTube Data API v3. Do not commit API keys.
 
-Do not upload the zip as a single file to GitHub. Extract it and commit both folders at repository root.
+After deployment, test:
+https://proofprint3d.craig-groombridge.workers.dev/
+https://proofprint3d.craig-groombridge.workers.dev/api/shorts
+
+The YouTube API cannot definitively identify Shorts; this displays videos up to 180 seconds from the latest 50 uploads.
