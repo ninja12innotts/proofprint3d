@@ -1,0 +1,19 @@
+{
+  "projects": [
+    {
+      "id": "hinge-corner-bracket-prototype",
+      "title": "Hinge Corner Bracket Prototype",
+      "category": "Prototypes",
+      "description": "One component of a hinge corner bracket, 3D printed in PLA for prototyping. Two photographs show the same component from different angles.",
+      "material": "PLA",
+      "colour": "Black",
+      "printer": "Bambu Lab H3C",
+      "printTime": null,
+      "images": [
+        "/images/finished-prints/hinge-corner-bracket/CornerHinge_1_1.png",
+        "/images/finished-prints/hinge-corner-bracket/CornerHinge_1_2.png"
+      ],
+      "videoUrl": null
+    }
+  ]
+}
