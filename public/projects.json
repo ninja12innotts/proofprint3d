@@ -14,6 +14,21 @@
         "/images/finished-prints/hinge-corner-bracket/CornerHinge_1_2.png"
       ],
       "videoUrl": null
+    },
+    {
+      "id": "corner-protector",
+      "title": "Corner Protector",
+      "category": "Prototypes",
+      "description": "Corner protector to fit over light gauge steel framing in order to hide sharp edges.",
+      "material": null,
+      "colour": null,
+      "printer": "Bambu Lab H3C",
+      "printTime": null,
+      "images": [
+        "/images/finished-prints/corner-protector/1-corner-2-2.png",
+        "/images/finished-prints/corner-protector/2-corner-2-1.png"
+      ],
+      "videoUrl": null
     }
   ]
 }
