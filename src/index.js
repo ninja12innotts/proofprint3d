@@ -20,9 +20,24 @@ async function retrieve(env) {
   }catch(e){return Response.json({error:e.message},{status:502,headers:{'Cache-Control':'no-store'}})}
 }
 
+
+const ORIGIN='https://proofprint3d.co.uk';
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+async function latest(env){const r=await retrieve(env);if(!r.ok)throw Error('API unavailable');return (await r.json()).videos||[];}
+function watch(v){const id=encodeURIComponent(v.id),title=esc(v.title),link=ORIGIN+'/watch/'+id;
+const description='Watch '+v.title+' on Proof Print 3D UK.';
+const schema={'@context':'https://schema.org','@type':'VideoObject',name:v.title,description,thumbnailUrl:[v.thumb],embedUrl:'https://www.youtube.com/embed/'+id,url:link,...(v.publishedAt?{uploadDate:v.publishedAt}:{})};
+return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | Proof Print 3D UK</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${link}"><meta property="og:title" content="${title}"><meta property="og:image" content="${esc(v.thumb)}"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\u003c')}</script><style>body{background:#0b1018;color:#fff;font:16px Arial;margin:0}main{max-width:900px;margin:auto;padding:24px}a{color:#38bfff}iframe{display:block;width:min(100%,420px);aspect-ratio:9/16;border:0;margin:24px auto}</style></head><body><main><a href="/">← Proof Print 3D UK</a><h1>${title}</h1><p>${esc(description)}</p><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${title}" allowfullscreen loading="lazy"></iframe><p><a href="https://www.youtube.com/shorts/${id}">Watch on YouTube ↗</a></p></main></body></html>`;}
+
 export default {async fetch(request,env,ctx){
  const path=new URL(request.url).pathname;
- if(path==='/api/shorts'){
+ if(path==='/sitemap.xml'){
+ let urls=[ORIGIN+'/'];try{if(env.YOUTUBE_API_KEY)urls.push(...(await latest(env)).filter(v=>/^[A-Za-z0-9_-]{11}$/.test(v.id)).map(v=>ORIGIN+'/watch/'+v.id))}catch(e){console.error(e.message)}
+ return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>',{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'public,max-age=900'}});
+}
+const m=/^\/watch\/([A-Za-z0-9_-]{11})\/?$/.exec(path);
+if(m){try{const v=(await latest(env)).find(x=>x.id===m[1]);return v?new Response(watch(v),{headers:{'Content-Type':'text/html; charset=utf-8'}}):new Response('Video not found',{status:404})}catch(e){return new Response('Video unavailable',{status:503})}}
+if(path==='/api/shorts'){
   if(request.method!=='GET')return Response.json({error:'Method not allowed'},{status:405});
   const cached=await caches.default.match(request);
   if(cached)return cached;
